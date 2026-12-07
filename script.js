@@ -1,9 +1,127 @@
+const API = "https://script.google.com/macros/s/AKfycbxO-UC1Pk89J7-JSMvYdnfn2eQ1ISNBIzZH4Swc74F7-X7sHho2e8xxvp3cANtE1UWk/exec";
+const statusMessage = document.getElementById('status')
+const menuContainer = document.getElementById('menu')
+const filterContainer = document.getElementById('filters')
+
+let allItems = []
+let allReviews = []
+
+
+async function loadData() {
+  const response = await fetch(API);
+
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+
+  const data = await response.json();
+
+  return data;
+}
+
+//Get Categories
+
+function getCategories () {
+  console.log('getCats')
+  let categories = []
+
+  allItems.forEach(function (item) {
+    if (!categories.includes(item.category)) {
+      categories.push(item.category)
+    }
+  })
+  return categories
+}
+
+// build cards
+
+function makeCard (item) {
+  console.log('made card runnin')
+  let cardClass = 'card'
+  let badge = ''
+  let soldText = ''
+  let tagsHTML = ''
+
+  if (item.poplar) {
+    badge = `<span class="badge">Popular</span>`
+  }
+  if (item.soldOut) {
+    cardClass = 'card is-sold'
+    soldText = `<p class="sold">Sold out</p>`
+  }
+
+  item.tags.forEach(function (tag) {
+    tagsHTML += `<li>${tag}</li>`
+  })
+
+  return `  
+    <article class="${cardClass}">
+      <img src="${item.image}" alt="${item.name}">
+      <div class="card-body">
+        <h3>${item.name} ${badge}</h3>
+        <p>${item.description}</p>
+        <ul class="tags">${tagsHTML}</ul>
+        <p class="price">$${item.price.toFixed(2)}</p>
+        ${soldText}
+      </div>
+    </article>`
+}
+
+// 3. function showMenu(items)
+//    One heading per category, then a card for each item:
+//    photo, name, description, price, popular badge, tags, sold out.
+
+function showMenu (chosen) {
+  let menuHTML = ''
+
+  getCategories().forEach(function (category) {
+    if (chosen === 'All' || chosen === category) {
+      let cardsHTML = ''
+
+      allItems.forEach(function (item) {
+        if (item.category === category) {
+          cardsHTML += makeCard(item)
+        }
+      })
+      menuHTML += `<h2>${category}</h2><div class="grid">${cardsHTML}</div>`
+    }
+  })
+  menuContainer.innerHTML = menuHTML
+}
+
+// 4. function buildFilters(items)
+//    One "All" button, plus one button per category in the data.
+//    A click shows only that category's items.
+
+function buildFilters () {
+  let buttonsHTML = `<button class="active">All</button>`
+
+  getCategories().forEach(function (category) {
+    buttonsHTML += `<button>${category}</button>`
+  })
+
+  filterContainer.innerHTML = buttonsHTML
+  // Give every button a click listener.
+  const buttons = filterContainer.querySelectorAll('button')
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      // Move the "active" style to the clicked button.
+      buttons.forEach(function (otherButton) {
+        otherButton.classList.remove('active')
+      })
+      button.classList.add('active')
+
+      // The button's text is the category name.
+      showMenu(button.textContent)
+    })
+  })
+}
+
 // =============================================================
 // 3.06 Reviews: Maple Street Bakery (STARTER)
 // We build this together. Type each step as we go.
 // =============================================================
-
-const API = "https://script.google.com/macros/s/AKfycbzaFmDYv5R0fiTtLqKchT67AgiYrtXbRLeAbdVCMd7vo0KI-1aJMtyZC7AsGqNHZjQC/exec";
 
 const form = document.getElementById("review-form");
 const submitButton = document.getElementById("submit-button");
@@ -37,25 +155,6 @@ function showMessage(text, type) {
 }
 
 
-// ---------------------------------------------------------------
-// STEP 1: GET the reviews
-//   async function loadReviews()
-// ---------------------------------------------------------------
-
-async function loadReviews() {
-  const response = await fetch(API);
-  if (!response.ok) {
-    throw new Error ('HTTP' + response.status);
-  }
-  return await response.json();
-}
-
-// ---------------------------------------------------------------
-// STEP 2: show the reviews on the page
-//   function showReviews(reviews)
-//   async function startReviews()
-// ---------------------------------------------------------------
-
 function showReviews (reviews) {
   if (reviews.length === 0){
     summary.textContent = "";
@@ -88,17 +187,6 @@ function showReviews (reviews) {
   reviewsBox.innerHTML = html;
 }
 
-async function startReviews() {
-  reviewsBox.innerHTML = "Loading reviews...";
-  try {
-    const reviews = await loadReviews();
-    showReviews(reviews);
-  }
-  catch (error){
-    console.log(error);
-    reviewsBox.innerHTML = "<p>Sorry we couldn't load the data, please try again soon!</p>"
-  }
-}
 
 // ---------------------------------------------------------------
 // STEP 3: POST one new review
@@ -137,11 +225,14 @@ async function postReview(event){
   }
   //if review form is blank
   if (review.name === "" || review.comment === ""){
-    showMessage("Add your name and a review first.", "ERROR");
+    showMessage("Add your name and a review first.", "error");
     return
   }
-  if (review.rating === 0){
-    showMessage('Pick a star rating!', "ERROR")
+  const rating = Number(review.rating);
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    showMessage("Pick a valid star rating!", "error");
+    return;
   }
 
   submitButton.disabled =true;
@@ -151,7 +242,9 @@ try{
   await sendReview(review)
   showMessage("Thanks, " + review.name + "! Your review is posted!", "success")
   form.reset();
-  await startReviews()
+  const data = await loadData();
+allReviews = data.reviews;
+showReviews(allReviews);
 }
 catch(error){
   console.error(error);
@@ -160,8 +253,40 @@ catch(error){
 submitButton.disabled = false;
 }
 
-// ---------------------------------------------------------------
-// Start it up (uncomment as we finish each step)
-// ---------------------------------------------------------------
-startReviews();
+
+async function startWebsite() {
+
+  statusMessage.textContent = "Loading website...";
+
+  try {
+
+    // GET both menu and reviews
+    const data = await loadData();
+
+    // Separate the two arrays
+    allItems = data.menu;
+    allReviews = data.reviews;
+
+    // Start the menu
+    buildFilters();
+    showMenu("All");
+
+    // Start the reviews
+    showReviews(allReviews);
+
+    statusMessage.textContent = "";
+
+  } catch (error) {
+
+    console.log(error);
+
+    statusMessage.textContent = "Sorry, the website couldn't load.";
+
+    reviewsBox.innerHTML =
+      "<p>Sorry, reviews couldn't load.</p>";
+  }
+}
+
+startWebsite();
+
 form.addEventListener("submit", postReview);

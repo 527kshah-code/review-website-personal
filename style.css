@@ -1,100 +1,458 @@
-/* 3.06 Reviews: Maple Street Bakery */
+/* =====================================================
+   MAPLE STREET BAKERY
+   Cool Pastel Color Palette
+===================================================== */
+
+/* COLOR VARIABLES */
 :root {
-  --brown: #4a2f22;
-  --maple: #c0632b;
-  --cream: #fbf6ee;
-  --line: #eadfce;
-  --ink: #2b2420;
+    --blue: #DCEAF2;
+    --lavender: #E5E0F2;
+    --mint: #DDEDE5;
+    --cloud: #F7F8FC;
+    --dusty-blue: #B8CDE0;
+    --slate: #34465A;
+
+    --white: #FFFFFF;
+    --line: #DCE3EC;
+    --muted: #738195;
+
+    --shadow: 0 3px 12px rgba(52, 70, 90, 0.08);
 }
 
-* { box-sizing: border-box; }
+
+/* =====================================================
+   GENERAL STYLING
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  margin: 0;
-  font-family: "DM Sans", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--cream);
-  line-height: 1.5;
+    margin: 0;
+    font-family: "DM Sans", system-ui, sans-serif;
+    color: var(--slate);
+    background-color: var(--cloud);
+    line-height: 1.5;
 }
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
 
 .hero {
-  background: var(--brown);
-  color: white;
-  text-align: center;
-  padding: 3rem 1rem 2.5rem;
-}
-.hero h1 { margin: .25rem 0; font-size: clamp(2rem, 5vw, 3rem); }
-.hero p { margin: 0; opacity: .9; }
-.kicker {
-  text-transform: uppercase;
-  letter-spacing: .15em;
-  font-size: .8rem;
-  color: #f3c9a8;
+    background-color: var(--blue);
+    color: var(--slate);
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  max-width: 1000px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+.hero h1 {
+    margin: .25rem 0;
+    font-size: clamp(2rem, 5vw, 3rem);
 }
-@media (min-width: 800px) {
-  .layout { grid-template-columns: 340px 1fr; align-items: start; }
+
+.hero p {
+    margin-bottom: .5rem;
+}
+
+.kicker {
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+
+/* NAVIGATION */
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--slate);
+    background-color: var(--white);
+    padding: .6rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.main-nav a:hover {
+    background-color: var(--lavender);
+}
+
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+#menu-section {
+    grid-column: 1 / -1;
 }
 
 .panel {
-  background: white;
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 10px rgba(74, 47, 34, .08);
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
 }
-.panel h2 { margin-top: 0; color: var(--brown); }
 
-#review-form { display: grid; gap: .35rem; }
-#review-form label { font-weight: 600; margin-top: .5rem; }
-input, select, textarea {
-  font: inherit;
-  padding: .6rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fffdf9;
+.panel h2 {
+    color: var(--slate);
+    margin-bottom: 1rem;
 }
-input:focus, select:focus, textarea:focus {
-  outline: 3px solid #f3c9a8;
-  border-color: var(--maple);
+
+
+/* =====================================================
+   MENU FILTERS
+===================================================== */
+
+#filters {
+    display: flex;
+    justify-content: center;
+    gap: .7rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
 }
+
+#filters button {
+    padding: .65rem 1.3rem;
+    border: 1px solid var(--dusty-blue);
+    border-radius: 100px;
+    cursor: pointer;
+    background-color: var(--white);
+    color: var(--slate);
+    font: inherit;
+    font-weight: 600;
+    transition: .2s;
+}
+
+#filters button:hover {
+    background-color: var(--lavender);
+}
+
+#filters button.active {
+    background-color: var(--slate);
+    color: var(--white);
+    border-color: var(--slate);
+}
+
+
+/* =====================================================
+   MENU SECTION
+===================================================== */
+
+#menu {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 0 20px;
+}
+
+#menu h2 {
+    color: var(--slate);
+    margin-top: 35px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--lavender);
+    padding-bottom: 10px;
+}
+
+
+/* MENU GRID */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+
+/* MENU CARDS */
+
+.card {
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(52, 70, 90, .12);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 18px;
+}
+
+.card-body h3 {
+    margin-bottom: .5rem;
+    color: var(--slate);
+}
+
+.card-body p {
+    margin-bottom: .6rem;
+}
+
+
+/* POPULAR BADGE */
+
+.badge {
+    display: inline-block;
+    background-color: var(--mint);
+    color: var(--slate);
+    padding: .2rem .6rem;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+
+/* TAGS */
+
+.tags {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: .8rem 0;
+}
+
+.tags li {
+    background-color: var(--lavender);
+    color: var(--slate);
+    padding: .2rem .6rem;
+    border-radius: 20px;
+    font-size: .8rem;
+}
+
+
+/* PRICE */
+
+.price {
+    color: var(--slate);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+
+/* SOLD OUT */
+
+.card.is-sold img {
+    filter: grayscale(75%);
+    opacity: .65;
+}
+
+.sold {
+    color: #9B5860;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   REVIEW FORM
+===================================================== */
+
+#review-form {
+    display: grid;
+    gap: .4rem;
+}
+
+#review-form label {
+    font-weight: 600;
+    margin-top: .5rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    font: inherit;
+    padding: .7rem;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background-color: var(--cloud);
+    color: var(--slate);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid var(--lavender);
+    border-color: var(--dusty-blue);
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* SUBMIT BUTTON */
 
 #submit-button {
-  margin-top: 1rem;
-  background: var(--maple);
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: .75rem;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+    margin-top: 1rem;
+    background-color: var(--slate);
+    color: var(--white);
+    border: 0;
+    border-radius: 9px;
+    padding: .8rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
 }
-#submit-button:disabled { background: #a89a8f; cursor: wait; }
 
-.message { font-weight: 600; min-height: 1.5em; }
-.message.success { color: #2f6b3a; }
-.message.error { color: #b3261e; }
+#submit-button:hover {
+    background-color: #536B85;
+}
 
-.summary { margin-top: -.5rem; color: #6b5a4e; }
+#submit-button:disabled {
+    background-color: var(--muted);
+    cursor: wait;
+}
 
-.reviews { display: grid; gap: 1rem; }
+
+/* FORM MESSAGES */
+
+.message {
+    font-weight: 600;
+    min-height: 1.5em;
+}
+
+.message.success {
+    color: #397A5B;
+}
+
+.message.error {
+    color: #B64D59;
+}
+
+
+/* =====================================================
+   REVIEWS
+===================================================== */
+
+.summary {
+    margin-top: -.5rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.reviews {
+    display: grid;
+    gap: 1rem;
+}
+
 .review {
-  border-left: 4px solid var(--maple);
-  background: #fffaf3;
-  border-radius: 0 10px 10px 0;
-  padding: .9rem 1.1rem;
+    border-left: 4px solid var(--lavender);
+    background-color: var(--cloud);
+    border-radius: 0 12px 12px 0;
+    padding: 1rem 1.1rem;
 }
-.review h3 { margin: 0; font-size: 1.05rem; }
-.stars { color: var(--maple); letter-spacing: .1em; }
-.review p { margin: .35rem 0 0; }
-.date { font-size: .85rem; color: #8a7a6e; }
 
-footer { text-align: center; padding: 2rem 1rem; color: #8a7a6e; }
+.review h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--slate);
+}
+
+.stars {
+    color: #A18DC8;
+    letter-spacing: .1em;
+}
+
+.review p {
+    margin: .4rem 0 0;
+}
+
+.date {
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background-color: var(--blue);
+    color: var(--slate);
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (min-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .main-nav {
+        gap: .5rem;
+    }
+
+    .main-nav a {
+        padding: .5rem .9rem;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+}
