@@ -456,3 +456,13 @@ footer {
         padding: 1rem;
     }
 }
+
+/* Bakery card hover transition */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 12px 24px rgba(52, 70, 90, 0.18);
+}
